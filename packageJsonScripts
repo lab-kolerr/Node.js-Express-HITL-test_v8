@@ -1,0 +1,4 @@
+{
+  "filename": "package.json.scripts",
+  "content": "{\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"nodemon --inspect=0.0.0.0:9229 server.js\",\n    \"docker:build\": \"docker build -t node-express-app .\",\n    \"docker:run\": \"docker run -p 3000:3000 node-express-app\",\n    \"docker:up\": \"docker-compose up -d\",\n    \"docker:down\": \"docker-compose down\",\n    \"docker:logs\": \"docker-compose logs -f app\",\n    \"docker:dev\": \"docker-compose --profile dev up\"\n  }\n}"
+}

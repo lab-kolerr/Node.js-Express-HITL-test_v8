@@ -1,0 +1,4 @@
+{
+  "filename": ".dockerignore",
+  "content": "# Dependencies\nnode_modules\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\npnpm-debug.log*\n\n# Testing\ncoverage\n*.test.js\n*.spec.js\n__tests__\n__mocks__\n.nyc_output\n\n# Development\n.git\n.gitignore\n.gitattributes\n.github\n.vscode\n.idea\n*.swp\n*.swo\n*~\n.DS_Store\n\n# Documentation\nREADME.md\nLICENSE\n*.md\ndocs\n\n# Docker\nDockerfile*\ndocker-compose*.yml\n.dockerignore\n\n# Environment\n.env\n.env.*\n!.env.example\n\n# Logs\nlogs\n*.log\n\n# Build artifacts\ndist\nbuild\n.cache\n.tmp\ntemp\n\n# CI/CD\n.gitlab-ci.yml\n.travis.yml\n.circleci\nJenkinsfile\n\n# OS files\nThumbs.db\n.DS_Store\n\n# Editor directories\n.vscode\n.idea\n*.sublime-project\n*.sublime-workspace\n\n# Misc\n.npm\n.eslintcache\n.stylelintcache\n.prettierignore\n.editorconfig"
+}

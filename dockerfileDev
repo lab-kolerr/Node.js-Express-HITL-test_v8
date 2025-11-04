@@ -1,0 +1,4 @@
+{
+  "filename": "Dockerfile.dev",
+  "content": "# Development Dockerfile for Node.js Express application\nFROM node:20-alpine AS development\n\n# Install dumb-init\nRUN apk add --no-cache dumb-init\n\n# Create app directory\nWORKDIR /app\n\n# Create non-root user\nRUN addgroup -g 1001 -S nodejs && \\\n    adduser -S nodejs -u 1001\n\n# Copy package files\nCOPY --chown=nodejs:nodejs package*.json ./\n\n# Install all dependencies (including devDependencies)\nRUN npm ci && \\\n    npm cache clean --force\n\n# Copy application code\nCOPY --chown=nodejs:nodejs . .\n\n# Set environment variables\nENV NODE_ENV=development \\\n    PORT=3000 \\\n    HOST=0.0.0.0\n\n# Switch to non-root user\nUSER nodejs\n\n# Expose application port and debug port\nEXPOSE 3000 9229\n\n# Use dumb-init to handle signals properly\nENTRYPOINT [\"dumb-init\", \"--\"]\n\n# Start the application with nodemon and debug support\nCMD [\"npm\", \"run\", \"dev\"]"
+}
